@@ -1,0 +1,55 @@
+<Window x:Class="DBSec.Windows.ClientWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Личный кабинет клиента" Height="600" Width="800" WindowStartupLocation="CenterScreen">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> <!-- заявка -->
+            <RowDefinition Height="2*"/>    <!-- займы -->
+            <RowDefinition Height="Auto"/> <!-- оплата -->
+            <RowDefinition Height="1*"/>    <!-- платежи -->
+        </Grid.RowDefinitions>
+
+        <!-- новая заявка -->
+        
+        <GroupBox Header="Быстрая заявка на новый займ 👍👍👍" Margin="0,0,0,10">
+            <Grid Margin="5">
+                <!-- подача заявки -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                    <TextBlock Text="Сумма:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <TextBox Name="txtAmount" Width="100" VerticalContentAlignment="Center"/>
+                    <Button Content="Подать заявку" Click="Apply_Click" Margin="10,0,0,0" Padding="10,2"/>
+                </StackPanel>
+
+                <!-- данные пользователя -->
+                <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBlock Name="txtUserDisplayName" FontWeight="Bold" Foreground="#2C3E50" TextAlignment="Right"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <TextBlock Name="txtUserPassportDisplay" FontSize="11" Foreground="Gray" Margin="0,0,10,0"/>
+                        <TextBlock Name="txtUserRoleDisplay" FontSize="11" Foreground="DarkBlue" FontWeight="SemiBold"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+
+        <!-- мои займы -->
+        <GroupBox Header="Мои займы" Grid.Row="1">
+            <DataGrid Name="dgLoans" IsReadOnly="True" AutoGenerateColumns="True" 
+                      SelectionChanged="dgLoans_SelectionChanged" SelectionMode="Single"/>
+        </GroupBox>
+
+        <!-- оплата -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10" Name="panelPayment" IsEnabled="False">
+            <TextBlock Text="Сумма платежа:" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="Bold"/>
+            <TextBox Name="txtPaySum" Width="100" VerticalContentAlignment="Center"/>
+            <Button Content="ВНЕСТИ ПЛАТЕЖ" Click="Pay_Click" Margin="10,0,0,0" 
+                    Padding="20,5" Background="LightGreen" FontWeight="Bold"/>
+            <TextBlock Name="lblSelectedLoan" Text="Займ не выбран" Margin="20,0,0,0" VerticalAlignment="Center" Foreground="Gray"/>
+        </StackPanel>
+
+        <!-- история платежей -->
+        <GroupBox Header="История платежей по выбранному займу" Grid.Row="3">
+            <DataGrid Name="dgPayments" IsReadOnly="True" AutoGenerateColumns="True"/>
+        </GroupBox>
+    </Grid>
+</Window>

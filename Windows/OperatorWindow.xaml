@@ -1,0 +1,122 @@
+<Window x:Class="DBSec.Windows.OperatorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
+        Title="Панель Сотрудника" Height="750" Width="950" WindowStartupLocation="CenterScreen">
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> <!-- Верхняя панель инфо и маскирования -->
+            <RowDefinition Height="*"/>    <!-- Основной контент -->
+        </Grid.RowDefinitions>
+
+        <!-- ИНФОРМАЦИОННЫЙ ХЕДЕР -->
+        <Border Grid.Row="0" Background="#F8F9FA" BorderBrush="#DEE2E6" BorderThickness="0,0,0,1" Padding="15,10">
+            <Grid>
+                <TextBlock Text="СУБД УПРАВЛЕНИЯ ЗАЙМАМИ" VerticalAlignment="Center" FontWeight="Bold" Foreground="#495057"/>
+                
+                <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                    <!-- Контейнер текстовых данных -->
+                    <StackPanel Margin="0,0,15,0" VerticalAlignment="Center">
+                        <TextBlock Name="txtOpName" FontWeight="Bold" FontSize="14" TextAlignment="Right" Foreground="#212529"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <TextBlock Name="txtOpPassport" FontSize="11" Foreground="#6C757D" Margin="0,0,12,0"/>
+                            <TextBlock Name="txtOpRole" FontSize="11" Foreground="#D63384" FontWeight="Bold"/>
+                        </StackPanel>
+                    </StackPanel>
+                    
+                    <!-- Кнопка-триггер для маскирования -->
+                    <Button Name="btnToggleMask" Content="🔒" Click="btnToggleMask_Click" 
+                            Width="35" Height="35" Background="#E9ECEF" BorderBrush="#CED4DA" Cursor="Hand">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="17"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- СИСТЕМА ВКЛАДОК -->
+        <TabControl Name="MainTabControl" Grid.Row="1" Margin="5">
+            <TabItem Header="👤 Регистрация">
+                <StackPanel Margin="20" Width="380" HorizontalAlignment="Left">
+                    <TextBlock Text="Тип аккаунта:" FontWeight="Bold" Margin="0,0,0,5"/>
+                    <ComboBox Name="cbAccountType" SelectionChanged="cbAccountType_SelectionChanged" Margin="0,0,0,15" Height="25">
+                        <ComboBoxItem Content="Клиент" IsSelected="True"/>
+                        <ComboBoxItem Name="itemEmployee" Content="Сотрудник" Visibility="Collapsed"/> 
+                    </ComboBox>
+                    <TextBlock Text="ФИО:"/>
+                    <TextBox Name="regName" Margin="0,5,0,10" Height="25"/>
+                    <TextBlock Text="Паспорт:"/>
+                    <TextBox Name="regPassport" Margin="0,5,0,10" Height="25"/>
+                    <StackPanel Name="panelEmployee" Visibility="Collapsed">
+                        <TextBlock Text="Должность:" Foreground="Blue"/>
+                        <TextBox Name="regPosition" Margin="0,5,0,10" Height="25" BorderBrush="Blue"/>
+                    </StackPanel>
+                    <Separator Margin="0,10"/>
+                    <TextBlock Text="Логин:"/>
+                    <TextBox Name="regLog" Margin="0,5,0,10" Height="25"/>
+                    <TextBlock Text="Пароль:"/>
+                    <PasswordBox Name="regPass" Margin="0,5,0,20" Height="25"/>
+                    <Button Content="ЗАРЕГИСТРИРОВАТЬ" Click="Register_Click" Height="40" Background="#007ACC" Foreground="White" FontWeight="Bold"/>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="📥 Новые заявки">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <GroupBox Header="Очередь обработки">
+                        <DataGrid Name="dgPendingApps" IsReadOnly="True" AutoGenerateColumns="True" SelectionMode="Single"/>
+                    </GroupBox>
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,15,0,5" HorizontalAlignment="Right">
+                        <TextBlock Text="Ставка:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <TextBox Name="txtRate" Width="80" Text="0.15" Height="25"/>
+                        <Button Content="ВЫДАТЬ КРЕДИТ" Click="IssueLoan_Click" Margin="20,0,0,0" Padding="20,5" Background="DarkGreen" Foreground="White" FontWeight="Bold"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="📊 Мониторинг">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="1.5*"/>
+                        <RowDefinition Height="1*"/>
+                    </Grid.RowDefinitions>
+                    <GroupBox Header="Реестр договоров" Grid.Row="0">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="5">
+                                <TextBlock Text="Поиск:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <TextBox Name="txtSearch" Width="180" Height="25"/>
+                                <Button Content="Найти" Click="Search_Click" Margin="5,0" Width="80"/>
+                                <Button Content="Сброс" Click="ResetSearch_Click" Width="80"/>
+                                <Button Content="🤖 ML-АНАЛИЗ" Click="Analyze_Click" Padding="15,0" Margin="20,0,0,0" Background="Plum" FontWeight="Bold"/>
+                            </StackPanel>
+                            <DataGrid Name="dgReport" IsReadOnly="True" AutoGenerateColumns="True" SelectionChanged="dgReport_SelectionChanged"/>
+                        </DockPanel>
+                    </GroupBox>
+                    <GroupBox Header="История выплат" Grid.Row="1" Margin="0,10,0,0">
+                        <DataGrid Name="dgPayments" IsReadOnly="True" AutoGenerateColumns="True"/>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="📍 Карта кластеров">
+                <Grid Background="White">
+                    <lvc:CartesianChart Name="ChartClusters" LegendLocation="Right" Margin="20">
+                        <lvc:CartesianChart.AxisX>
+                            <lvc:Axis Title="Просрочки" MinValue="0"/>
+                        </lvc:CartesianChart.AxisX>
+                        <lvc:CartesianChart.AxisY>
+                            <lvc:Axis Title="Прибыль" MinValue="0"/>
+                        </lvc:CartesianChart.AxisY>
+                    </lvc:CartesianChart>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
